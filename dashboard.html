@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Acquamar — Painel Administrativo</title>
+  <meta name="description" content="Dashboard administrativo da Acquamar - Moda Praia Premium"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+  <!-- ── SIDEBAR ─────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+      <a class="sb-logo" href="#">
+        <span class="logo-n">Acquamar</span>
+        <span class="logo-c">Painel Admin</span>
+      </a>
+      <button class="sb-toggle" id="sidebarToggle" aria-label="Recolher menu">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+    
+    <nav class="sb-nav">
+      <div class="sb-section">
+        <span class="sb-label">Principal</span>
+        <a href="#" class="sb-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sb-item" data-page="pedidos" onclick="showPage('pedidos',this)">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span>Pedidos</span>
+          <span class="sb-badge">24</span>
+        </a>
+        <a href="#" class="sb-item" data-page="produtos" onclick="showPage('produtos',this)">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Produtos</span>
+        </a>
+        <a href="#" class="sb-item" data-page="clientes" onclick="showPage('clientes',this)">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <span>Clientes</span>
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <span class="sb-label">Catálogo</span>
+        <a href="#" class="sb-item" data-page="categorias" onclick="showPage('categorias',this)">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Categorias</span>
+        </a>
+        <a href="#" class="sb-item" data-page="cupons" onclick="showPage('cupons',this)">
+          <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+          <span>Cupons</span>
+        </a>
+        <a href="#" class="sb-item" data-page="estoque" onclick="showPage('estoque',this)">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Estoque</span>
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <span class="sb-label">Marketing</span>
+        <a href="#" class="sb-item" data-page="banners" onclick="showPage('banners',this)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Banners</span>
+        </a>
+        <a href="#" class="sb-item" data-page="avaliacoes" onclick="showPage('avaliacoes',this)">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Avaliações</span>
+          <span class="sb-badge warn">3</span>
+        </a>
+        <a href="#" class="sb-item" data-page="newsletter" onclick="showPage('newsletter',this)">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Newsletter</span>
+        </a>
+      </div>
+
+      <div class="sb-section">
+        <span class="sb-label">Sistema</span>
+        <a href="#" class="sb-item" data-page="configuracoes" onclick="showPage('configuracoes',this)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Configurações</span>
+        </a>
+        <a href="#" class="sb-item" data-page="relatorios" onclick="showPage('relatorios',this)">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          <span>Relatórios</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar">AM</div>
+        <div class="sb-user-info">
+          <span class="sb-user-name">Admin</span>
+          <span class="sb-user-role">Gerente</span>
+        </div>
+      </div>
+      <a href="login.html" class="sb-logout" title="Sair">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ────────────────────────── -->
+  <main class="main" id="main">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <span class="bc-home">Acquamar</span>
+          <span class="bc-sep">›</span>
+          <span class="bc-page" id="bcPage">Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+          <input type="text" placeholder="Buscar produto, pedido, cliente..." id="globalSearch"/>
+        </div>
+        <button class="topbar-icon" id="notifBtn" aria-label="Notificações">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="topbar-badge">5</span>
+        </button>
+        <a href="https://nexussolutions.company/acquamar.html" class="topbar-icon" target="_blank" title="Ver loja" aria-label="Ver loja">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <div class="topbar-user">
+          <div class="topbar-avatar">AM</div>
+          <div class="topbar-uinfo">
+            <span class="topbar-uname">Admin Master</span>
+            <span class="topbar-urole">admin@acquamar.com.br</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── PAGE: Dashboard ───────────────────── -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Visão geral do seu negócio · Atualizado há 3 min</p>
+        </div>
+        <div class="page-actions">
+          <select class="period-select" id="periodSelect">
+            <option>Últimos 7 dias</option>
+            <option selected>Últimos 30 dias</option>
+            <option>Este mês</option>
+            <option>Último trimestre</option>
+          </select>
+          <button class="btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo produto
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(196,105,58,.1)">
+            <svg viewBox="0 0 24 24" style="stroke:var(--terra)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Faturamento</span>
+            <span class="kpi-value">R$ 127.840</span>
+            <span class="kpi-change up">+18.2% <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(37,211,102,.1)">
+            <svg viewBox="0 0 24 24" style="stroke:#25d366"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Pedidos</span>
+            <span class="kpi-value">342</span>
+            <span class="kpi-change up">+12.5% <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(100,108,255,.1)">
+            <svg viewBox="0 0 24 24" style="stroke:#646cff"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Novos Clientes</span>
+            <span class="kpi-value">89</span>
+            <span class="kpi-change up">+24.1% <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background:rgba(217,132,106,.1)">
+            <svg viewBox="0 0 24 24" style="stroke:var(--coral)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="kpi-data">
+            <span class="kpi-label">Ticket Médio</span>
+            <span class="kpi-value">R$ 373,80</span>
+            <span class="kpi-change down">-3.1% <svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <div class="chart-header">
+            <h3>Vendas por período</h3>
+            <div class="chart-tabs">
+              <button class="ct active">Diário</button>
+              <button class="ct">Semanal</button>
+              <button class="ct">Mensal</button>
+            </div>
+          </div>
+          <div class="chart-body">
+            <canvas id="salesChart" height="260"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Categorias</h3>
+            <button class="chart-more">···</button>
+          </div>
+          <div class="chart-body center">
+            <canvas id="catChart" height="220"></canvas>
+          </div>
+          <div class="cat-legend">
+            <span><i style="background:var(--terra)"></i>Biquínis 42%</span>
+            <span><i style="background:var(--coral)"></i>Maiôs 28%</span>
+            <span><i style="background:var(--bege)"></i>Saídas 18%</span>
+            <span><i style="background:var(--areia-d)"></i>Acessórios 12%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders + Top Products -->
+      <div class="dual-grid">
+        <!-- Recent Orders -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Pedidos recentes</h3>
+            <a href="#" class="view-all" onclick="showPage('pedidos',document.querySelector('[data-page=pedidos]'))">Ver todos →</a>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="order-id">#ACQ-3847</td>
+                <td>Marina Costa</td>
+                <td>R$ 698,00</td>
+                <td><span class="status-badge paid">Pago</span></td>
+                <td>08 Jun</td>
+              </tr>
+              <tr>
+                <td class="order-id">#ACQ-3846</td>
+                <td>Juliana Mendes</td>
+                <td>R$ 349,00</td>
+                <td><span class="status-badge shipped">Enviado</span></td>
+                <td>08 Jun</td>
+              </tr>
+              <tr>
+                <td class="order-id">#ACQ-3845</td>
+                <td>Beatriz Alves</td>
+                <td>R$ 1.156,00</td>
+                <td><span class="status-badge processing">Preparando</span></td>
+                <td>07 Jun</td>
+              </tr>
+              <tr>
+                <td class="order-id">#ACQ-3844</td>
+                <td>Camila Rocha</td>
+                <td>R$ 469,00</td>
+                <td><span class="status-badge delivered">Entregue</span></td>
+                <td>07 Jun</td>
+              </tr>
+              <tr>
+                <td class="order-id">#ACQ-3843</td>
+                <td>Fernanda Lima</td>
+                <td>R$ 618,00</td>
+                <td><span class="status-badge paid">Pago</span></td>
+                <td>06 Jun</td>
+              </tr>
+              <tr>
+                <td class="order-id">#ACQ-3842</td>
+                <td>Ana Paula Silva</td>
+                <td>R$ 299,00</td>
+                <td><span class="status-badge cancelled">Cancelado</span></td>
+                <td>06 Jun</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Top Products -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Produtos mais vendidos</h3>
+            <a href="#" class="view-all" onclick="showPage('produtos',document.querySelector('[data-page=produtos]'))">Ver todos →</a>
+          </div>
+          <div class="top-products">
+            <div class="top-prod">
+              <div class="tp-rank">01</div>
+              <div class="tp-img"><div class="ph" data-tone="3" style="width:52px;height:52px;border-radius:2px"></div></div>
+              <div class="tp-info">
+                <span class="tp-name">Biquíni Cortininha Com Laço</span>
+                <span class="tp-cat">Coleção Garopaba</span>
+              </div>
+              <div class="tp-stats">
+                <span class="tp-sold">128 vendas</span>
+                <span class="tp-rev">R$ 44.672</span>
+              </div>
+            </div>
+            <div class="top-prod">
+              <div class="tp-rank">02</div>
+              <div class="tp-img"><div class="ph" data-tone="2" style="width:52px;height:52px;border-radius:2px"></div></div>
+              <div class="tp-info">
+                <span class="tp-name">Maiô Drapeado Frente Única</span>
+                <span class="tp-cat">Coleção Onda Quente</span>
+              </div>
+              <div class="tp-stats">
+                <span class="tp-sold">94 vendas</span>
+                <span class="tp-rev">R$ 44.086</span>
+              </div>
+            </div>
+            <div class="top-prod">
+              <div class="tp-rank">03</div>
+              <div class="tp-img"><div class="ph" data-tone="6" style="width:52px;height:52px;border-radius:2px"></div></div>
+              <div class="tp-info">
+                <span class="tp-name">Kimono Voal Premium</span>
+                <span class="tp-cat">Coleção Garopaba</span>
+              </div>
+              <div class="tp-stats">
+                <span class="tp-sold">76 vendas</span>
+                <span class="tp-rev">R$ 22.724</span>
+              </div>
+            </div>
+            <div class="top-prod">
+              <div class="tp-rank">04</div>
+              <div class="tp-img"><div class="ph" data-tone="4" style="width:52px;height:52px;border-radius:2px"></div></div>
+              <div class="tp-info">
+                <span class="tp-name">Biquíni Bandeau Argola</span>
+                <span class="tp-cat">Coleção Maré</span>
+              </div>
+              <div class="tp-stats">
+                <span class="tp-sold">61 vendas</span>
+                <span class="tp-rev">R$ 19.459</span>
+              </div>
+            </div>
+            <div class="top-prod">
+              <div class="tp-rank">05</div>
+              <div class="tp-img"><div class="ph" data-tone="1" style="width:52px;height:52px;border-radius:2px"></div></div>
+              <div class="tp-info">
+                <span class="tp-name">Conjunto Ripple Areia</span>
+                <span class="tp-cat">Coleção Verão</span>
+              </div>
+              <div class="tp-stats">
+                <span class="tp-sold">53 vendas</span>
+                <span class="tp-rev">R$ 21.094</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity & Alerts -->
+      <div class="dual-grid">
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Atividade recente</h3>
+          </div>
+          <div class="activity-feed">
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--terra)"></div>
+              <div class="act-content">
+                <p><strong>Novo pedido #ACQ-3847</strong> — Marina Costa realizou uma compra de R$ 698,00</p>
+                <span class="act-time">Há 12 minutos</span>
+              </div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:#25d366"></div>
+              <div class="act-content">
+                <p><strong>Pedido enviado #ACQ-3846</strong> — Código de rastreio: BR847291630</p>
+                <span class="act-time">Há 45 minutos</span>
+              </div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:#646cff"></div>
+              <div class="act-content">
+                <p><strong>Nova avaliação</strong> — Beatriz A. deixou 5 estrelas no Biquíni Cortininha</p>
+                <span class="act-time">Há 1 hora</span>
+              </div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--coral)"></div>
+              <div class="act-content">
+                <p><strong>Estoque baixo</strong> — Maiô Drapeado (tamanho M) com apenas 3 unidades</p>
+                <span class="act-time">Há 2 horas</span>
+              </div>
+            </div>
+            <div class="act-item">
+              <div class="act-dot" style="background:var(--bege)"></div>
+              <div class="act-content">
+                <p><strong>Cupom expirado</strong> — VERAO20 encerrou. 47 utilizações registradas</p>
+                <span class="act-time">Há 3 horas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Alertas do sistema</h3>
+            <span class="alert-count">3 pendentes</span>
+          </div>
+          <div class="alerts-list">
+            <div class="alert-item critical">
+              <div class="alert-icon">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="alert-body">
+                <span class="alert-title">Estoque crítico</span>
+                <p>5 produtos com estoque abaixo do mínimo</p>
+              </div>
+              <button class="alert-action">Resolver</button>
+            </div>
+            <div class="alert-item warning">
+              <div class="alert-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="alert-body">
+                <span class="alert-title">Avaliações pendentes</span>
+                <p>3 novas avaliações aguardando moderação</p>
+              </div>
+              <button class="alert-action">Moderar</button>
+            </div>
+            <div class="alert-item info">
+              <div class="alert-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 12a4 4 0 10-8 0"/></svg>
+              </div>
+              <div class="alert-body">
+                <span class="alert-title">Atualização do sistema</span>
+                <p>Nova versão disponível — v2.1.0</p>
+              </div>
+              <button class="alert-action">Atualizar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: Pedidos ─────────────────────── -->
+    <section class="page" id="page-pedidos">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Pedidos</h1>
+          <p class="page-subtitle">Gerencie todos os pedidos da loja</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-secondary">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar
+          </button>
+          <button class="btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo pedido
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-tabs">
+          <button class="ft active">Todos <span class="ft-count">342</span></button>
+          <button class="ft">Pagos <span class="ft-count">124</span></button>
+          <button class="ft">Preparando <span class="ft-count">38</span></button>
+          <button class="ft">Enviados <span class="ft-count">89</span></button>
+          <button class="ft">Entregues <span class="ft-count">76</span></button>
+          <button class="ft">Cancelados <span class="ft-count">15</span></button>
+        </div>
+        <div class="filter-actions">
+          <div class="search-input">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+            <input type="text" placeholder="Buscar pedido..."/>
+          </div>
+          <button class="btn-filter">
+            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="table-card no-pad">
+        <table class="data-table full">
+          <thead>
+            <tr>
+              <th><input type="checkbox"/></th>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th>Produtos</th>
+              <th>Valor</th>
+              <th>Pagamento</th>
+              <th>Status</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td class="order-id">#ACQ-3847</td>
+              <td>
+                <div class="client-cell">
+                  <div class="client-avatar">MC</div>
+                  <span>Marina Costa</span>
+                </div>
+              </td>
+              <td>2 itens</td>
+              <td><strong>R$ 698,00</strong></td>
+              <td>Cartão de crédito</td>
+              <td><span class="status-badge paid">Pago</span></td>
+              <td>08 Jun, 14:32</td>
+              <td>
+                <div class="row-actions">
+                  <button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button class="ra" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ra" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td class="order-id">#ACQ-3846</td>
+              <td>
+                <div class="client-cell">
+                  <div class="client-avatar">JM</div>
+                  <span>Juliana Mendes</span>
+                </div>
+              </td>
+              <td>1 item</td>
+              <td><strong>R$ 349,00</strong></td>
+              <td>Pix</td>
+              <td><span class="status-badge shipped">Enviado</span></td>
+              <td>08 Jun, 11:18</td>
+              <td>
+                <div class="row-actions">
+                  <button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button class="ra" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ra" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td class="order-id">#ACQ-3845</td>
+              <td>
+                <div class="client-cell">
+                  <div class="client-avatar">BA</div>
+                  <span>Beatriz Alves</span>
+                </div>
+              </td>
+              <td>3 itens</td>
+              <td><strong>R$ 1.156,00</strong></td>
+              <td>Cartão de crédito</td>
+              <td><span class="status-badge processing">Preparando</span></td>
+              <td>07 Jun, 20:45</td>
+              <td>
+                <div class="row-actions">
+                  <button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button class="ra" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ra" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td class="order-id">#ACQ-3844</td>
+              <td>
+                <div class="client-cell">
+                  <div class="client-avatar">CR</div>
+                  <span>Camila Rocha</span>
+                </div>
+              </td>
+              <td>1 item</td>
+              <td><strong>R$ 469,00</strong></td>
+              <td>Boleto</td>
+              <td><span class="status-badge delivered">Entregue</span></td>
+              <td>07 Jun, 16:03</td>
+              <td>
+                <div class="row-actions">
+                  <button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button class="ra" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ra" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td class="order-id">#ACQ-3843</td>
+              <td>
+                <div class="client-cell">
+                  <div class="client-avatar">FL</div>
+                  <span>Fernanda Lima</span>
+                </div>
+              </td>
+              <td>2 itens</td>
+              <td><strong>R$ 618,00</strong></td>
+              <td>Cartão de crédito</td>
+              <td><span class="status-badge paid">Pago</span></td>
+              <td>06 Jun, 09:27</td>
+              <td>
+                <div class="row-actions">
+                  <button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button class="ra" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ra" title="Mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span class="tf-info">Mostrando 1-5 de 342 pedidos</span>
+          <div class="pagination">
+            <button class="pg-btn disabled">← Anterior</button>
+            <button class="pg-num active">1</button>
+            <button class="pg-num">2</button>
+            <button class="pg-num">3</button>
+            <span class="pg-dots">...</span>
+            <button class="pg-num">69</button>
+            <button class="pg-btn">Próxima →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: Produtos ────────────────────── -->
+    <section class="page" id="page-produtos">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Produtos</h1>
+          <p class="page-subtitle">148 produtos cadastrados</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-secondary">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Importar
+          </button>
+          <button class="btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo produto
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-tabs">
+          <button class="ft active">Todos <span class="ft-count">148</span></button>
+          <button class="ft">Ativos <span class="ft-count">132</span></button>
+          <button class="ft">Inativos <span class="ft-count">16</span></button>
+          <button class="ft">Sem estoque <span class="ft-count">5</span></button>
+        </div>
+        <div class="filter-actions">
+          <div class="search-input">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+            <input type="text" placeholder="Buscar produto..."/>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="3" style="aspect-ratio:3/4"></div>
+            <span class="pcard-badge new">Novo</span>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Biquínis</span>
+            <h4 class="pcard-name">Biquíni Cortininha Com Laço</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price">R$ 349,00</span>
+              <span class="pcard-stock ok">Em estoque</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="2" style="aspect-ratio:3/4"></div>
+            <span class="pcard-badge limited">Ed. Limitada</span>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Maiôs</span>
+            <h4 class="pcard-name">Maiô Drapeado Frente Única</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price">R$ 469,00</span>
+              <span class="pcard-stock low">Estoque baixo</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="6" style="aspect-ratio:3/4"></div>
+            <span class="pcard-badge sale">-23%</span>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Saídas</span>
+            <h4 class="pcard-name">Kimono Voal Premium</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price"><span style="text-decoration:line-through;color:var(--bege);font-size:12px;margin-right:4px">R$ 389,00</span>R$ 299,00</span>
+              <span class="pcard-stock ok">Em estoque</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="4" style="aspect-ratio:3/4"></div>
+            <span class="pcard-badge new">Novo</span>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Biquínis</span>
+            <h4 class="pcard-name">Biquíni Bandeau Argola</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price">R$ 319,00</span>
+              <span class="pcard-stock ok">Em estoque</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="1" style="aspect-ratio:3/4"></div>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Conjuntos</span>
+            <h4 class="pcard-name">Conjunto Ripple Areia</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price">R$ 398,00</span>
+              <span class="pcard-stock ok">Em estoque</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pcard-img">
+            <div class="ph" data-tone="5" style="aspect-ratio:3/4"></div>
+            <div class="pcard-actions">
+              <button class="pca" title="Editar"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+              <button class="pca" title="Duplicar"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <span class="pcard-cat">Biquínis</span>
+            <h4 class="pcard-name">Biquíni Asa Delta Sol</h4>
+            <div class="pcard-meta">
+              <span class="pcard-price">R$ 289,00</span>
+              <span class="pcard-stock out">Sem estoque</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: Clientes ────────────────────── -->
+    <section class="page" id="page-clientes">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Clientes</h1>
+          <p class="page-subtitle">1.247 clientes cadastrados</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-secondary">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar
+          </button>
+        </div>
+      </div>
+      <div class="table-card no-pad">
+        <table class="data-table full">
+          <thead>
+            <tr>
+              <th><input type="checkbox"/></th>
+              <th>Cliente</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+              <th>Pedidos</th>
+              <th>Total gasto</th>
+              <th>Cadastro</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div class="client-cell"><div class="client-avatar">MC</div><span>Marina Costa</span></div></td>
+              <td>marina.costa@email.com</td>
+              <td>(48) 99123-4567</td>
+              <td>12</td>
+              <td><strong>R$ 4.188,00</strong></td>
+              <td>Mar 2024</td>
+              <td><div class="row-actions"><button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div class="client-cell"><div class="client-avatar">BA</div><span>Beatriz Alves</span></div></td>
+              <td>beatriz.a@email.com</td>
+              <td>(48) 99876-5432</td>
+              <td>8</td>
+              <td><strong>R$ 3.642,00</strong></td>
+              <td>Jun 2024</td>
+              <td><div class="row-actions"><button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"/></td>
+              <td><div class="client-cell"><div class="client-avatar">JM</div><span>Juliana Mendes</span></div></td>
+              <td>ju.mendes@email.com</td>
+              <td>(21) 99456-7890</td>
+              <td>5</td>
+              <td><strong>R$ 2.394,00</strong></td>
+              <td>Set 2024</td>
+              <td><div class="row-actions"><button class="ra" title="Ver"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Generic pages (placeholder) ───────── -->
+    <section class="page" id="page-categorias">
+      <div class="page-header"><div><h1 class="page-title">Categorias</h1><p class="page-subtitle">Organize suas coleções e categorias</p></div>
+      <div class="page-actions"><button class="btn-primary"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nova categoria</button></div></div>
+      <div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><h3>Gerencie suas categorias</h3><p>Organize os produtos em categorias como Biquínis, Maiôs, Saídas e Acessórios.</p></div>
+    </section>
+
+    <section class="page" id="page-cupons">
+      <div class="page-header"><div><h1 class="page-title">Cupons de Desconto</h1><p class="page-subtitle">Gerencie cupons e promoções</p></div>
+      <div class="page-actions"><button class="btn-primary"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Novo cupom</button></div></div>
+      <div class="table-card">
+        <table class="data-table full">
+          <thead><tr><th>Código</th><th>Desconto</th><th>Uso</th><th>Validade</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ACQUA10</strong></td><td>10%</td><td>234 / ilimitado</td><td>31 Dez 2026</td><td><span class="status-badge paid">Ativo</span></td></tr>
+            <tr><td><strong>VERAO20</strong></td><td>20%</td><td>47 / 100</td><td>01 Jun 2026</td><td><span class="status-badge cancelled">Expirado</span></td></tr>
+            <tr><td><strong>PRAIA15</strong></td><td>15%</td><td>89 / 200</td><td>30 Set 2026</td><td><span class="status-badge paid">Ativo</span></td></tr>
+            <tr><td><strong>FRETE0</strong></td><td>Frete grátis</td><td>12 / 50</td><td>15 Jul 2026</td><td><span class="status-badge paid">Ativo</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page" id="page-estoque">
+      <div class="page-header"><div><h1 class="page-title">Estoque</h1><p class="page-subtitle">Controle de estoque e inventário</p></div></div>
+      <div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><h3>Controle de Estoque</h3><p>Acompanhe o inventário, receba alertas de estoque baixo e gerencie entradas e saídas.</p></div>
+    </section>
+
+    <section class="page" id="page-banners">
+      <div class="page-header"><div><h1 class="page-title">Banners</h1><p class="page-subtitle">Gerencie banners e imagens promocionais</p></div>
+      <div class="page-actions"><button class="btn-primary"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Novo banner</button></div></div>
+      <div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><h3>Banners Promocionais</h3><p>Crie e gerencie os banners da página principal, lookbook e promoções sazonais.</p></div>
+    </section>
+
+    <section class="page" id="page-avaliacoes">
+      <div class="page-header"><div><h1 class="page-title">Avaliações</h1><p class="page-subtitle">Modere as avaliações dos clientes</p></div></div>
+      <div class="table-card">
+        <table class="data-table full">
+          <thead><tr><th>Cliente</th><th>Produto</th><th>Nota</th><th>Comentário</th><th>Data</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Marina C.</td><td>Biquíni Cortininha</td><td style="color:var(--terra)">★★★★★</td><td style="max-width:300px;font-style:italic;color:var(--moca)">"Modelagem perfeita, tecido incrível..."</td><td>08 Jun</td><td><span class="status-badge processing">Pendente</span></td></tr>
+            <tr><td>Beatriz A.</td><td>Maiô Drapeado</td><td style="color:var(--terra)">★★★★★</td><td style="max-width:300px;font-style:italic;color:var(--moca)">"Entende corpo real, acertei na primeira..."</td><td>07 Jun</td><td><span class="status-badge processing">Pendente</span></td></tr>
+            <tr><td>Juliana M.</td><td>Kimono Voal Premium</td><td style="color:var(--terra)">★★★★☆</td><td style="max-width:300px;font-style:italic;color:var(--moca)">"Lindo mas o tamanho ficou um pouco grande..."</td><td>06 Jun</td><td><span class="status-badge processing">Pendente</span></td></tr>
+            <tr><td>Camila R.</td><td>Biquíni Cortininha</td><td style="color:var(--terra)">★★★★★</td><td style="max-width:300px;font-style:italic;color:var(--moca)">"Melhor biquíni que já comprei!"</td><td>05 Jun</td><td><span class="status-badge paid">Aprovada</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="page" id="page-newsletter">
+      <div class="page-header"><div><h1 class="page-title">Newsletter</h1><p class="page-subtitle">2.341 inscritos ativos</p></div>
+      <div class="page-actions"><button class="btn-primary"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nova campanha</button></div></div>
+      <div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Campanhas de E-mail</h3><p>Crie campanhas de newsletter para engajar seus clientes com novidades e promoções.</p></div>
+    </section>
+
+    <section class="page" id="page-configuracoes">
+      <div class="page-header"><div><h1 class="page-title">Configurações</h1><p class="page-subtitle">Configure as preferências da loja</p></div></div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h4>Dados da Loja</h4>
+          <p>Nome, CNPJ, endereço e informações de contato</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <h4>Pagamentos</h4>
+          <p>Métodos de pagamento, taxas e gateway</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <h4>Frete e Envio</h4>
+          <p>Regras de frete, transportadoras e rastreamento</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h4>Segurança</h4>
+          <p>Senhas, autenticação e permissões de acesso</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <h4>SEO e Domínio</h4>
+          <p>Meta tags, sitemap e configuração de domínio</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+        <div class="settings-card">
+          <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <h4>Equipe</h4>
+          <p>Usuários administrativos e permissões</p>
+          <a href="#" class="sc-link">Configurar →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-relatorios">
+      <div class="page-header"><div><h1 class="page-title">Relatórios</h1><p class="page-subtitle">Análises e insights do seu negócio</p></div>
+      <div class="page-actions">
+        <select class="period-select"><option>Últimos 7 dias</option><option selected>Últimos 30 dias</option><option>Este mês</option></select>
+        <button class="btn-secondary"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar PDF</button>
+      </div></div>
+      <div class="empty-state"><div class="es-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div><h3>Relatórios e Análises</h3><p>Acompanhe métricas de vendas, desempenho de produtos e comportamento dos clientes.</p></div>
+    </section>
+  </main>
+
+  <!-- Notification Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <h3>Notificações</h3>
+      <button class="notif-clear">Limpar tudo</button>
+    </div>
+    <div class="notif-list">
+      <div class="notif-item unread">
+        <div class="notif-dot"></div>
+        <div class="notif-body">
+          <p><strong>Novo pedido recebido</strong></p>
+          <p>Marina Costa — #ACQ-3847 · R$ 698,00</p>
+          <span class="notif-time">Há 12 min</span>
+        </div>
+      </div>
+      <div class="notif-item unread">
+        <div class="notif-dot"></div>
+        <div class="notif-body">
+          <p><strong>Estoque crítico</strong></p>
+          <p>Maiô Drapeado (M) — apenas 3 unidades</p>
+          <span class="notif-time">Há 2 horas</span>
+        </div>
+      </div>
+      <div class="notif-item unread">
+        <div class="notif-dot"></div>
+        <div class="notif-body">
+          <p><strong>Nova avaliação</strong></p>
+          <p>Beatriz A. — ★★★★★ Biquíni Cortininha</p>
+          <span class="notif-time">Há 3 horas</span>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-body">
+          <p><strong>Pedido entregue</strong></p>
+          <p>Camila Rocha — #ACQ-3844</p>
+          <span class="notif-time">Há 5 horas</span>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-body">
+          <p><strong>Cupom expirado</strong></p>
+          <p>VERAO20 encerrou — 47 usos</p>
+          <span class="notif-time">Há 8 horas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notif-overlay" id="notifOverlay"></div>
+
+  <script>
+    // Page navigation
+    function showPage(pageId, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      if(el) el.classList.add('active');
+      document.getElementById('bcPage').textContent = el ? el.querySelector('span').textContent : pageId;
+      // Close sidebar on mobile
+      if(window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+    }
+
+    // Sidebar toggle
+    document.getElementById('sidebarToggle').addEventListener('click', function(){
+      document.getElementById('sidebar').classList.toggle('collapsed');
+      document.getElementById('main').classList.toggle('expanded');
+    });
+
+    // Mobile hamburger
+    document.getElementById('hamburger').addEventListener('click', function(){
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    // Notification panel
+    document.getElementById('notifBtn').addEventListener('click', function(){
+      document.getElementById('notifPanel').classList.toggle('open');
+      document.getElementById('notifOverlay').classList.toggle('open');
+    });
+    document.getElementById('notifOverlay').addEventListener('click', function(){
+      document.getElementById('notifPanel').classList.remove('open');
+      document.getElementById('notifOverlay').classList.remove('open');
+    });
+
+    // Chart tabs
+    document.querySelectorAll('.ct').forEach(t => {
+      t.addEventListener('click', function(){
+        this.parentElement.querySelectorAll('.ct').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Filter tabs
+    document.querySelectorAll('.ft').forEach(t => {
+      t.addEventListener('click', function(){
+        this.parentElement.querySelectorAll('.ft').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Simple canvas charts (no library needed)
+    function drawSalesChart(){
+      const canvas = document.getElementById('salesChart');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.offsetWidth;
+      const h = canvas.height = 260;
+      
+      const data = [4200,3800,5100,4800,6200,5400,7100,6800,5900,7800,8200,9100,8800,7600,8900,9400,10200,9800,11400,10800,12100,11200,13400,12800,11900,14200,13600,12200,15100,14800];
+      const max = Math.max(...data)*1.15;
+      const step = w / (data.length - 1);
+      
+      // Grid lines
+      ctx.strokeStyle = 'rgba(30,26,22,.06)';
+      ctx.lineWidth = 1;
+      for(let i = 0; i < 5; i++){
+        const y = h * 0.1 + (h * 0.8 / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Area gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(196,105,58,.15)');
+      grad.addColorStop(1, 'rgba(196,105,58,.01)');
+      
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      data.forEach((v, i) => {
+        const x = i * step;
+        const y = h - (v / max) * h * 0.85 - h * 0.05;
+        if(i === 0) ctx.lineTo(x, y);
+        else {
+          const px = (i-1) * step;
+          const py = h - (data[i-1] / max) * h * 0.85 - h * 0.05;
+          const cpx = (px + x) / 2;
+          ctx.bezierCurveTo(cpx, py, cpx, y, x, y);
+        }
+      });
+      ctx.lineTo(w, h);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Line
+      ctx.beginPath();
+      data.forEach((v, i) => {
+        const x = i * step;
+        const y = h - (v / max) * h * 0.85 - h * 0.05;
+        if(i === 0) ctx.moveTo(x, y);
+        else {
+          const px = (i-1) * step;
+          const py = h - (data[i-1] / max) * h * 0.85 - h * 0.05;
+          const cpx = (px + x) / 2;
+          ctx.bezierCurveTo(cpx, py, cpx, y, x, y);
+        }
+      });
+      ctx.strokeStyle = '#c4693a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Last dot
+      const lastX = (data.length-1)*step;
+      const lastY = h - (data[data.length-1]/max)*h*0.85 - h*0.05;
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 5, 0, Math.PI*2);
+      ctx.fillStyle = '#c4693a';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 9, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(196,105,58,.25)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function drawCatChart(){
+      const canvas = document.getElementById('catChart');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = Math.min(canvas.parentElement.offsetWidth, 220);
+      canvas.width = size;
+      canvas.height = size;
+      const cx = size/2, cy = size/2, r = size*0.38;
+      
+      const segments = [
+        {pct: .42, color: '#c4693a'},
+        {pct: .28, color: '#d9846a'},
+        {pct: .18, color: '#c9b394'},
+        {pct: .12, color: '#d4c2a8'}
+      ];
+      
+      let start = -Math.PI/2;
+      segments.forEach(s => {
+        const end = start + s.pct * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        start = end;
+      });
+      
+      // Center hole (donut)
+      ctx.beginPath();
+      ctx.arc(cx, cy, r*0.6, 0, Math.PI*2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+
+      // Center text
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '300 24px Playfair Display,serif';
+      ctx.fillStyle = '#1e1a16';
+      ctx.fillText('148', cx, cy - 6);
+      ctx.font = '300 10px Jost,sans-serif';
+      ctx.fillStyle = '#6b5442';
+      ctx.fillText('PRODUTOS', cx, cy + 14);
+    }
+
+    // Draw on load & resize
+    window.addEventListener('load', () => { drawSalesChart(); drawCatChart(); });
+    window.addEventListener('resize', () => { drawSalesChart(); drawCatChart(); });
+  </script>
+</body>
+</html>

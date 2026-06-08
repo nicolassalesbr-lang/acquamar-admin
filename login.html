@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Acquamar — Painel Administrativo · Login</title>
+  <meta name="description" content="Painel administrativo da Acquamar - Moda Praia Premium de Garopaba"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --terra:#c4693a;--terra-d:#a3522a;--terra-l:#e08860;
+      --areia:#e8d9c4;--areia-d:#d4c2a8;--areia-dd:#c4ae90;
+      --creme:#faf6f0;--marfim:#f5ede0;
+      --coral:#d9846a;--bege:#c9b394;--palha:#b8a07a;
+      --escuro:#1e1a16;--moca:#6b5442;
+      --serif:'Playfair Display',Georgia,serif;
+      --sans:'Jost',sans-serif;
+      --ease:cubic-bezier(.22,1,.36,1);
+      --glass:rgba(250,246,240,.65);
+    }
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--escuro);
+      color:var(--escuro);
+      font-family:var(--sans);
+      font-weight:300;
+      font-size:14px;
+      line-height:1.65;
+      overflow:hidden;
+      height:100vh;
+    }
+
+    /* ── BACKGROUND ──────────────────────────── */
+    .login-bg{
+      position:fixed;inset:0;z-index:0;
+      background:linear-gradient(135deg,#1e1a16 0%,#2a2118 30%,#3a2a1e 60%,#1e1a16 100%);
+      overflow:hidden;
+    }
+    .login-bg::before{
+      content:'';position:absolute;
+      top:-20%;right:-10%;
+      width:800px;height:800px;
+      background:radial-gradient(circle,rgba(196,105,58,.12) 0%,transparent 70%);
+      border-radius:50%;
+      animation:pulse 8s ease-in-out infinite alternate;
+    }
+    .login-bg::after{
+      content:'';position:absolute;
+      bottom:-30%;left:-15%;
+      width:900px;height:900px;
+      background:radial-gradient(circle,rgba(196,105,58,.08) 0%,transparent 70%);
+      border-radius:50%;
+      animation:pulse 10s ease-in-out 2s infinite alternate;
+    }
+    @keyframes pulse{
+      from{transform:scale(1);opacity:.7}
+      to{transform:scale(1.15);opacity:1}
+    }
+
+    /* Grain overlay */
+    .grain{
+      position:fixed;inset:0;z-index:1;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity:.04;mix-blend-mode:overlay;pointer-events:none;
+    }
+
+    /* Floating particles */
+    .particles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+    .particle{
+      position:absolute;
+      width:2px;height:2px;
+      background:var(--terra);
+      border-radius:50%;
+      opacity:0;
+      animation:float-up linear infinite;
+    }
+    @keyframes float-up{
+      0%{opacity:0;transform:translateY(100vh) scale(0)}
+      10%{opacity:.4}
+      90%{opacity:.3}
+      100%{opacity:0;transform:translateY(-10vh) scale(1)}
+    }
+
+    /* ── LOGIN CONTAINER ─────────────────────── */
+    .login-wrap{
+      position:relative;z-index:10;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:20px;
+    }
+    .login-card{
+      width:100%;max-width:440px;
+      background:rgba(30,26,22,.55);
+      backdrop-filter:blur(40px);
+      -webkit-backdrop-filter:blur(40px);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:2px;
+      padding:56px 48px 48px;
+      position:relative;
+      animation:card-in .9s var(--ease) forwards;
+      opacity:0;
+      transform:translateY(30px);
+    }
+    @keyframes card-in{
+      to{opacity:1;transform:none}
+    }
+    .login-card::before{
+      content:'';position:absolute;
+      top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--terra),transparent);
+    }
+
+    /* Logo */
+    .login-logo{text-align:center;margin-bottom:44px}
+    .login-logo .logo-n{
+      font-family:var(--serif);font-size:32px;font-weight:400;
+      letter-spacing:.28em;color:#fff;text-transform:uppercase;
+      display:block;line-height:1;
+    }
+    .login-logo .logo-c{
+      font-size:9px;letter-spacing:.45em;text-transform:uppercase;
+      color:var(--terra);font-weight:400;display:block;margin-top:6px;
+    }
+    .login-logo .logo-sub{
+      font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+      color:rgba(255,255,255,.25);font-weight:300;display:block;margin-top:18px;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    /* Form */
+    .login-form{display:flex;flex-direction:column;gap:20px}
+    .field{position:relative}
+    .field label{
+      display:block;
+      font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+      color:rgba(255,255,255,.4);margin-bottom:8px;font-weight:400;
+    }
+    .field input{
+      width:100%;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:#fff;
+      font-family:var(--sans);font-size:14px;font-weight:300;
+      padding:14px 18px;
+      outline:none;
+      transition:border-color .3s var(--ease),background .3s;
+      border-radius:1px;
+    }
+    .field input::placeholder{color:rgba(255,255,255,.18)}
+    .field input:focus{
+      border-color:var(--terra);
+      background:rgba(255,255,255,.06);
+    }
+    .field .toggle-pw{
+      position:absolute;right:14px;bottom:13px;
+      background:none;border:none;cursor:pointer;
+      color:rgba(255,255,255,.3);transition:color .2s;
+      display:flex;align-items:center;
+    }
+    .field .toggle-pw:hover{color:var(--terra)}
+    .field .toggle-pw svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+    .remember-row{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-top:-4px;
+    }
+    .remember{display:flex;align-items:center;gap:8px;cursor:pointer}
+    .remember input{display:none}
+    .remember .check{
+      width:16px;height:16px;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:1px;
+      display:flex;align-items:center;justify-content:center;
+      transition:all .2s;
+    }
+    .remember input:checked + .check{
+      background:var(--terra);border-color:var(--terra);
+    }
+    .remember input:checked + .check::after{
+      content:'✓';color:#fff;font-size:10px;
+    }
+    .remember span{
+      font-size:12px;color:rgba(255,255,255,.35);font-weight:300;
+    }
+    .forgot{
+      font-size:12px;color:var(--terra);text-decoration:none;
+      font-weight:300;transition:color .2s;
+    }
+    .forgot:hover{color:var(--terra-l)}
+
+    .login-btn{
+      width:100%;
+      background:var(--terra);
+      color:#fff;
+      border:none;
+      font-family:var(--sans);font-size:12px;
+      letter-spacing:.2em;text-transform:uppercase;
+      padding:17px;
+      cursor:pointer;
+      transition:background .3s,transform .2s,box-shadow .3s;
+      font-weight:400;
+      margin-top:8px;
+      position:relative;
+      overflow:hidden;
+    }
+    .login-btn:hover{
+      background:var(--terra-d);
+      transform:translateY(-1px);
+      box-shadow:0 8px 32px rgba(196,105,58,.3);
+    }
+    .login-btn:active{transform:translateY(0)}
+    .login-btn .btn-loader{
+      display:none;
+      position:absolute;inset:0;
+      background:var(--terra-d);
+      align-items:center;justify-content:center;
+    }
+    .login-btn.loading .btn-text{opacity:0}
+    .login-btn.loading .btn-loader{display:flex}
+    .spinner{
+      width:20px;height:20px;
+      border:2px solid rgba(255,255,255,.2);
+      border-top-color:#fff;
+      border-radius:50%;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Error message */
+    .login-error{
+      display:none;
+      background:rgba(217,70,70,.1);
+      border:1px solid rgba(217,70,70,.2);
+      color:#e06060;
+      font-size:12px;
+      padding:12px 16px;
+      text-align:center;
+      border-radius:1px;
+      animation:shake .4s var(--ease);
+    }
+    .login-error.show{display:block}
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-4px)}
+      80%{transform:translateX(4px)}
+    }
+
+    /* Footer */
+    .login-footer{
+      text-align:center;margin-top:36px;
+      padding-top:28px;
+      border-top:1px solid rgba(255,255,255,.04);
+    }
+    .login-footer p{
+      font-size:11px;color:rgba(255,255,255,.15);
+      letter-spacing:.05em;
+    }
+    .login-footer a{color:var(--terra);text-decoration:none}
+
+    /* Decorative side text */
+    .side-text{
+      position:fixed;
+      bottom:40px;left:40px;
+      z-index:5;
+      writing-mode:vertical-rl;
+      text-orientation:mixed;
+      font-size:9px;letter-spacing:.4em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.08);
+      font-weight:300;
+    }
+    .side-text-r{
+      position:fixed;
+      bottom:40px;right:40px;
+      z-index:5;
+      writing-mode:vertical-rl;
+      text-orientation:mixed;
+      font-size:9px;letter-spacing:.4em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.08);
+      font-weight:300;
+    }
+
+    /* Responsive */
+    @media(max-width:520px){
+      .login-card{padding:40px 28px 36px}
+      .side-text,.side-text-r{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="login-bg"></div>
+  <div class="grain"></div>
+  
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Decorative side text -->
+  <span class="side-text">Moda Praia Premium · Garopaba · SC</span>
+  <span class="side-text-r">Painel Administrativo v2.0</span>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-n">Acquamar</span>
+        <span class="logo-c">Garopaba · SC</span>
+        <span class="logo-sub">Painel Administrativo</span>
+      </div>
+
+      <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="login-error" id="loginError">
+          E-mail ou senha incorretos. Tente novamente.
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="admin@acquamar.com.br" required autocomplete="email"/>
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password"/>
+          <button type="button" class="toggle-pw" onclick="togglePassword()" aria-label="Mostrar senha">
+            <svg viewBox="0 0 24 24" id="eyeIcon">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="remember-row">
+          <label class="remember">
+            <input type="checkbox" checked/>
+            <div class="check"></div>
+            <span>Lembrar acesso</span>
+          </label>
+          <a href="#" class="forgot">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span class="btn-text">Entrar no painel</span>
+          <div class="btn-loader"><div class="spinner"></div></div>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <p>&copy; 2026 Acquamar · Desenvolvido por <a href="https://nexussolutions.company" target="_blank">Nexus Solutions</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating particles
+    (function(){
+      const c = document.getElementById('particles');
+      for(let i = 0; i < 30; i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random()*100+'%';
+        p.style.animationDuration = (8+Math.random()*12)+'s';
+        p.style.animationDelay = Math.random()*10+'s';
+        p.style.width = p.style.height = (1+Math.random()*2)+'px';
+        c.appendChild(p);
+      }
+    })();
+
+    // Toggle password visibility
+    function togglePassword(){
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if(pw.type === 'password'){
+        pw.type = 'text';
+        icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+      } else {
+        pw.type = 'password';
+        icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+    }
+
+    // Handle login
+    function handleLogin(e){
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginError');
+      err.classList.remove('show');
+      btn.classList.add('loading');
+
+      // Simulate authentication
+      setTimeout(()=>{
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        
+        // Demo credentials: admin@acquamar.com.br / acquamar2026
+        if(email === 'admin@acquamar.com.br' && pass === 'acquamar2026'){
+          window.location.href = 'dashboard.html';
+        } else {
+          btn.classList.remove('loading');
+          err.classList.add('show');
+        }
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
